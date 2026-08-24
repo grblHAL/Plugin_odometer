@@ -48,7 +48,7 @@ static stepper_pulse_start_ptr stepper_pulse_start;
 static on_state_change_ptr on_state_change;
 static on_spindle_selected_ptr on_spindle_selected;
 static spindle_set_state_ptr spindle_set_state_;
-static settings_changed_ptr settings_changed;
+static settings_changed_ptr on_settings_changed;
 static on_report_options_ptr on_report_options;
 
 static void stepperPulseStart (stepper_t *stepper)
@@ -146,7 +146,7 @@ static void onSpindleSelected (spindle_ptrs_t *spindle)
 // Reclaim entry points that may have been changed on settings change.
 static void onSettingsChanged (settings_t *settings, settings_changed_flags_t changed)
 {
-    settings_changed(settings, changed);
+    on_settings_changed(settings, changed);
 
     if(hal.stepper.pulse_start != stepperPulseStart) {
         stepper_pulse_start = hal.stepper.pulse_start;
@@ -260,8 +260,8 @@ void odometer_init()
         on_report_options = grbl.on_report_options;
         grbl.on_report_options = onReportOptions;
 
-        settings_changed = hal.settings_changed;
-        hal.settings_changed = onSettingsChanged;
+        on_settings_changed = grbl.on_settings_changed;
+        grbl.on_settings_changed = onSettingsChanged;
 
         on_spindle_selected = grbl.on_spindle_selected;
         grbl.on_spindle_selected = onSpindleSelected;
