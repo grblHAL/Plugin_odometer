@@ -214,7 +214,7 @@ static status_code_t odometer_command (sys_state_t state, char *args)
 }
 
 const sys_command_t odometer_command_list[] = {
-    {"ODOMETERS", odometer_command, {}, {
+    {"ODOMETERS", odometer_command, { .noargs = On }, {
         .str = "$ODOMETERS - list odometer log"
      ASCII_EOL "$ODOMETERS=PREV - list previous odometer log when available"
      ASCII_EOL "$ODOMETERS=RST - copy current log to previous and clear current"
